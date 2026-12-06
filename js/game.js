@@ -27,6 +27,11 @@ function toFrequency(position) {
     return (FREQ_MIN + position * (FREQ_MAX - FREQ_MIN) / 100).toFixed(1);
 }
 
+// Un écart sur l'échelle 0–100, exprimé en MHz (comme la cible et le réglage de l'équipe).
+function toMHzGap(diff) {
+    return (diff * (FREQ_MAX - FREQ_MIN) / 100).toFixed(1);
+}
+
 // Tire une nouvelle manche, en évitant de reproposer la même paire.
 function newRound(previousPair) {
     let pair;
@@ -49,11 +54,15 @@ function computeScore(guess, target) {
 }
 
 // Une partie : deux équipes qui jouent à tour de rôle jusqu'à l'objectif.
-function newGame(names, goal) {
+// `mascots` : l'identifiant de la mascotte de chaque équipe (visage et couleur de l'équipe).
+// `roundNo` compte les manches jouées (affichée sur le cadran entre deux manches).
+function newGame(names, goal, mascots) {
     return {
         teams: names.map(name => ({ name, score: 0 })),
+        mascots,
         goal,
         turn: 0,
+        roundNo: 1,
         round: newRound(null),
         lastPoints: null
     };
