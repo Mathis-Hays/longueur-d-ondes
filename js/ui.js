@@ -11,7 +11,6 @@ const RESULT_TITLES = {
 
 const HOLD_MS = 700;
 const SAVE_KEY = 'ldo-game';
-const THEME_KEY = 'ldo-theme';
 const SETUP_KEY = 'ldo-setup';     // derniers réglages de l'accueil : mascottes et objectif
 const DEFAULT_MASCOTS = ['sinus', 'carree'];
 
@@ -49,32 +48,14 @@ function loadSetup() {
     } catch (e) { /* stockage indisponible */ }
 }
 
-// --- Thème : Jour, Nuit, ou Auto (suit le téléphone). Posé dans le <head> avant le premier rendu. ---
-const darkQuery = matchMedia('(prefers-color-scheme: dark)');
-function themeChoice() {
-    let c = 'auto';
-    try { c = localStorage.getItem(THEME_KEY) || 'auto'; } catch (e) { /* stockage indisponible */ }
-    if (c === 'light') c = 'day';
-    if (c === 'dark') c = 'night';
-    return ['day', 'night', 'auto'].includes(c) ? c : 'auto';
-}
+// --- Thème : choisi dans les réglages communs à tous les jeux (socle/reglages.js) ---
 function applyTheme() {
-    const choice = themeChoice();
-    const night = choice === 'night' || (choice === 'auto' && darkQuery.matches);
-    document.documentElement.dataset.theme = night ? 'night' : 'day';
-    $('meta-theme-color').setAttribute('content', night ? '#18110C' : '#F2E8D6');
-    document.querySelectorAll('[data-theme-choice]').forEach(b => b.setAttribute('aria-pressed', b.dataset.themeChoice === choice));
+    document.documentElement.dataset.theme = REGLAGES.night ? 'night' : 'day';
+    $('meta-theme-color').setAttribute('content', REGLAGES.night ? '#18110C' : '#F2E8D6');
 }
-function setTheme(choice) {
-    try { localStorage.setItem(THEME_KEY, choice); } catch (e) { /* stockage indisponible */ }
-    applyTheme();
-}
-// Ancien format (« light » / « dark ») : réécrit une fois dans le nouveau.
-try { const old = localStorage.getItem(THEME_KEY); if (old === 'light' || old === 'dark') localStorage.setItem(THEME_KEY, themeChoice()); } catch (e) { /* ignore */ }
-darkQuery.addEventListener('change', () => { if (themeChoice() === 'auto') applyTheme(); });
-document.querySelectorAll('[data-theme-choice]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeChoice)));
+REGLAGES.onChange(applyTheme);
 
-// --- Feuilles (règles, réglages, installation) ---
+// --- Feuilles (règles, installation) ---
 let openedSheet = null;
 let sheetOpener = null;
 function openSheet(name) {
@@ -99,18 +80,6 @@ document.querySelectorAll('.sheet').forEach(s => s.addEventListener('click', e =
     if (e.target === s || e.target.closest('[data-close]')) closeSheet();
 }));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && openedSheet) closeSheet(); });
-
-// --- Réglages : sons et vibrations ---
-function renderPrefs() {
-    document.querySelectorAll('[data-pref]').forEach(b => b.setAttribute('aria-checked', Feedback.getPref(b.dataset.pref)));
-    $('pref-vibrate').hidden = !Feedback.canVibrate();
-}
-document.querySelectorAll('[data-pref]').forEach(b => b.addEventListener('click', () => {
-    Feedback.togglePref(b.dataset.pref);
-    renderPrefs();
-    if (b.dataset.pref === 'vibrate') Feedback.vibrate(25);
-    if (b.dataset.pref === 'sound') Feedback.ding();
-}));
 
 // --- Rendu ---
 const escapeHTML = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -497,7 +466,6 @@ $('btn-new').addEventListener('click', () => { game = null; showScreen('setup');
 // --- Démarrage : reprendre une partie en cours, sans jamais rouvrir sur la cible ---
 Feedback.init();
 applyTheme();
-renderPrefs();
 loadSetup();
 setGoal(goal);
 renderSetupFaces();

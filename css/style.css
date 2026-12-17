@@ -555,30 +555,6 @@ img, svg { display: block; }
 .rules-zones .z3 { background: var(--gold); }
 .rules-foot { font: 500 14px/1.45 var(--font-ui); color: var(--muted); }
 
-/* Réglages : interrupteur Jour / Auto / Nuit */
-.day-night { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; background: color-mix(in srgb, var(--ink) 8%, var(--card)); border: var(--ink-w) solid var(--stroke); border-radius: 999px; box-shadow: var(--print); }
-.dn-knob { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 999px; background: #FFD23F; border: 2px solid var(--ink-fixed); box-shadow: 2px 2px 0 var(--ink-fixed); transition: transform var(--dur-slow) var(--spring), background-color var(--dur); }
-.day-night:has([data-theme-choice="auto"][aria-pressed="true"]) .dn-knob { transform: translateX(100%); }
-.day-night:has([data-theme-choice="night"][aria-pressed="true"]) .dn-knob { transform: translateX(200%); }
-:root[data-theme="night"] .dn-knob { background: #3B4A8C; }
-.dn-opt { position: relative; z-index: 1; min-height: 50px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 6px; background: none; border: 0; border-radius: 999px; font: 800 13px var(--font-ui); text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); transition: color var(--dur); }
-.dn-opt .icon { font-size: 22px; --ic-ink: var(--stroke); transition: transform var(--dur); }
-.dn-opt[aria-pressed="false"] .icon { transform: scale(0.85); opacity: 0.75; }
-.dn-opt[aria-pressed="true"] { color: var(--ink-fixed); }
-:root[data-theme="night"] .dn-opt[aria-pressed="true"] { color: #F8E9D2; }
-.dn-opt[aria-pressed="true"] .icon { animation: dn-spin 0.5s var(--spring); }
-@keyframes dn-spin { from { transform: rotate(-120deg) scale(0.4); } }
-
-.toggle-list { display: grid; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r-card); overflow: hidden; }
-.toggle-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 14px; background: none; border: 0; text-align: left; font: 700 16px var(--font-ui); }
-.toggle-row + .toggle-row { border-top: 1.5px solid var(--line); }
-.toggle-row .icon { font-size: 22px; }
-.toggle-row span { flex: 1; }
-.toggle-track { position: relative; width: 48px; height: 28px; flex: none; border-radius: 999px; border: 1.5px solid var(--line-strong); background: color-mix(in srgb, var(--ink) 8%, var(--card)); transition: background var(--dur); }
-.toggle-knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); transition: transform var(--dur) var(--ease-out); }
-.toggle-row[aria-checked="true"] .toggle-track { background: var(--ink); border-color: var(--ink); }   /* activé = encre, comme toute sélection */
-.toggle-row[aria-checked="true"] .toggle-knob { transform: translateX(20px); background: var(--cream); }
-
 /* Guide d'installation */
 .install-intro { color: var(--muted); font-size: 14.5px; }
 #install-body h3 { font: 400 14px/1.2 var(--font-display); text-transform: uppercase; padding-bottom: 6px; border-bottom: 1.5px solid var(--line); }
