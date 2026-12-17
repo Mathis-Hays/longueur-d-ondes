@@ -10,6 +10,7 @@
     <!-- Icône quand on ajoute le jeu à l'écran d'accueil (iOS et Android) -->
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
+    <script src="socle/hub.js" data-hub="/longueur-d-ondes/"></script>
     <meta name="apple-mobile-web-app-title" content="Ondes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -69,6 +70,7 @@
                     </span>
                 </h1>
                 <div class="head-actions">
+                    <span data-hub-link="round-btn" hidden></span>
                     <button class="round-btn round-btn--gold" id="btn-install" type="button" aria-label="Installer l'app" hidden><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></button>
                     <button class="round-btn" type="button" data-sheet="rules" aria-label="Règles du jeu"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></button>
                     <button class="round-btn" type="button" data-sheet="settings" aria-label="Réglages"><svg class="icon" aria-hidden="true"><use href="#i-gear"></use></svg></button>

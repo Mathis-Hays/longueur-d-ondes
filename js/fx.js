@@ -194,6 +194,7 @@ const INSTALL_GUIDE_KEY = 'ldo-install-guide';
 let deferredPrompt = null;
 
 const isStandalone = () => {
+    if (window.HUB) return true; // sous la Ludothèque, c'est elle qu'on installe
     try { if (matchMedia('(display-mode: standalone)').matches) return true; } catch (e) { /* ignore */ }
     return navigator.standalone === true;
 };
