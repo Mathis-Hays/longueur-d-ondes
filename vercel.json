@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "redirection": false
+    }
+  },
+  "redirects": [
+    {
+      "source": "/((?!sw\\.js$).*)",
+      "destination": "https://ludotheque-six.vercel.app/longueur-d-ondes/$1",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ]
+}
