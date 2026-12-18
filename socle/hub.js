@@ -23,7 +23,7 @@
     a.className = 'hub-link ' + (cls || '');
     a.href = '/';
     a.title = 'Tous les jeux';
-    a.setAttribute('aria-label', 'Retour à la Ludothèque');
+    a.setAttribute('aria-label', 'Retour à Hays Game');
     a.innerHTML = '<svg class="icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>';
     return a;
   }
