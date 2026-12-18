@@ -643,3 +643,14 @@ html.intro-pending .app { visibility: hidden; }
         scroll-behavior: auto !important;
     }
 }
+
+/* Accueil : le vide entre le logo et les réglages devient un VU-mètre qui cherche la fréquence */
+.home-hero { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 0; overflow: hidden; padding: 8px 0; }
+.hero-vu { width: 224px; height: 147px; flex: none; }
+.hero-vu .vu { transform: scale(1.75); transform-origin: 0 0; }
+.vu--scan .vu-needle { animation: vu-scan 3.6s cubic-bezier(.45,0,.4,1) infinite; }
+@keyframes vu-scan { 0% { transform: rotate(-48deg); } 35% { transform: rotate(30deg); } 45% { transform: rotate(18deg); } 52% { transform: rotate(24deg); } 80% { transform: rotate(-20deg); } 100% { transform: rotate(-48deg); } }
+.hero-line { margin: 0; font: 700 12px var(--font-mono, 'Space Mono', monospace); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.hero-line b { color: var(--ink); }
+@media (max-height: 700px) { .home-hero { display: none; } .home-hero + .setup-block { margin-top: auto; } }
+@media (prefers-reduced-motion: reduce) { .vu--scan .vu-needle { animation: none; transform: rotate(24deg); } }
