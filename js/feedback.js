@@ -1,24 +1,7 @@
 // Sons et vibrations (portés de Time's Up) : sons synthétisés en Web Audio, aucun fichier audio.
-// Préférences de l'appareil (hors partie), activées par défaut, réglables dans la feuille « Réglages ».
+// Coupés ou non dans les réglages communs à tous les jeux (socle/reglages.js).
 
 const Feedback = (() => {
-    const PREFS_KEY = 'ldo-prefs';
-    let prefs = null;
-
-    function load() {
-        if (prefs) return prefs;
-        prefs = { sound: true, vibrate: true };
-        try { Object.assign(prefs, JSON.parse(localStorage.getItem(PREFS_KEY) || '{}')); } catch (e) { /* stockage indisponible */ }
-        return prefs;
-    }
-    const getPref = name => load()[name] !== false;
-    function togglePref(name) {
-        const p = load();
-        p[name] = !getPref(name);
-        try { localStorage.setItem(PREFS_KEY, JSON.stringify(p)); } catch (e) { /* stockage indisponible */ }
-        return p[name];
-    }
-
     // --- Audio ---
     let ctx = null;
     let primed = false;
@@ -50,7 +33,7 @@ const Feedback = (() => {
     }
 
     function tone({ freq, start = 0, dur = 0.15, type = 'sine', gain = 0.15, slideTo = null }) {
-        if (!getPref('sound')) return;
+        if (!REGLAGES.sound) return;
         const c = getCtx();
         if (!c || c.state !== 'running') return;
         const t0 = c.currentTime + start;
@@ -68,7 +51,7 @@ const Feedback = (() => {
         osc.stop(t0 + dur + 0.03);
     }
     function hiss({ start = 0, dur = 0.3, gain = 0.08, from = 900, to = 3800 }) {
-        if (!getPref('sound')) return;
+        if (!REGLAGES.sound) return;
         const c = getCtx();
         if (!c || c.state !== 'running') return;
         const t0 = c.currentTime + start;
@@ -135,11 +118,10 @@ const Feedback = (() => {
         label.remove();
     }
     function vibrate(pattern) {
-        if (!getPref('vibrate')) return;
+        if (!REGLAGES.vibrate) return;
         if (hasVibrationApi()) { try { navigator.vibrate(pattern); } catch (e) { /* ignore */ } return; }
         if (isIOS()) iosHapticTap();
     }
-    const canVibrate = () => hasVibrationApi() || isIOS();
 
-    return { init, getPref, togglePref, ding, nope, tick, curtain, reveal, vibrate, canVibrate };
+    return { init, ding, nope, tick, curtain, reveal, vibrate };
 })();

@@ -15,16 +15,11 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <script src="socle/reglages.js" data-iphone></script>
     <script>
-        // Avant le premier rendu : thème (Jour / Nuit / Auto) et type d'animation de lancement, pour qu'aucune image ne clignote.
+        // Avant le premier rendu : thème (réglages communs) et type d'animation de lancement, pour qu'aucune image ne clignote.
         (function () {
-            var root = document.documentElement, choice = 'auto';
-            try {
-                choice = localStorage.getItem('ldo-theme') || 'auto';
-                if (choice === 'light') choice = 'day';     // ancien format (bouton lune / soleil)
-                if (choice === 'dark') choice = 'night';
-            } catch (e) {}
-            var night = choice === 'night' || (choice === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+            var root = document.documentElement, night = REGLAGES.night;
             root.dataset.theme = night ? 'night' : 'day';
             document.getElementById('meta-theme-color').setAttribute('content', night ? '#18110C' : '#F2E8D6');
 
@@ -73,7 +68,7 @@
                     <span data-hub-link="round-btn" hidden></span>
                     <button class="round-btn round-btn--gold" id="btn-install" type="button" aria-label="Installer l'app" hidden><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></button>
                     <button class="round-btn" type="button" data-sheet="rules" aria-label="Règles du jeu"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></button>
-                    <button class="round-btn" type="button" data-sheet="settings" aria-label="Réglages"><svg class="icon" aria-hidden="true"><use href="#i-gear"></use></svg></button>
+                    <button class="round-btn" type="button" data-reglages aria-label="Réglages"><svg class="icon" aria-hidden="true"><use href="#i-gear"></use></svg></button>
                 </div>
             </div>
 
@@ -225,27 +220,6 @@
                 </div>
                 <div class="rules-zones" aria-hidden="true"><i class="z1"></i><i class="z2"></i><i class="z3">4</i><i class="z2"></i><i class="z1"></i></div>
                 <p class="rules-foot">Première équipe au score choisi gagne. « Autre échelle » tire une nouvelle paire d'extrêmes.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- FEUILLE : RÉGLAGES -->
-    <div class="sheet" id="sheet-settings" hidden>
-        <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
-            <div class="sheet-head"><h2 id="settings-title">Réglages</h2><button class="sheet-close" type="button" data-close aria-label="Fermer les réglages"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
-            <div class="sheet-body">
-                <span class="section-label">Écran</span>
-                <div class="day-night" role="group" aria-label="Thème de l'écran">
-                    <span class="dn-knob" aria-hidden="true"></span>
-                    <button type="button" class="dn-opt" data-theme-choice="day" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>Jour</button>
-                    <button type="button" class="dn-opt" data-theme-choice="auto" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg>Auto</button>
-                    <button type="button" class="dn-opt" data-theme-choice="night" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>Nuit</button>
-                </div>
-                <span class="section-label">Retours</span>
-                <div class="toggle-list">
-                    <button type="button" class="toggle-row" data-pref="sound" role="switch" aria-checked="true"><svg class="icon" aria-hidden="true"><use href="#i-volume"></use></svg><span>Sons</span><i class="toggle-track"><i class="toggle-knob"></i></i></button>
-                    <button type="button" class="toggle-row" data-pref="vibrate" role="switch" aria-checked="true" id="pref-vibrate"><svg class="icon" aria-hidden="true"><use href="#i-vibrate"></use></svg><span>Vibrations</span><i class="toggle-track"><i class="toggle-knob"></i></i></button>
-                </div>
             </div>
         </div>
     </div>
