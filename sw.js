@@ -3,7 +3,7 @@
    - Polices Google : cache, puis mise à jour en arrière-plan.
    Changer CACHE_VERSION purge les anciens caches (nom distinct de celui de Time's Up). */
 
-const CACHE_VERSION = 'ondes-v6';
+const CACHE_VERSION = 'ondes-v7';
 const CORE = [
     './', 'index.html', 'manifest.webmanifest',
     'css/style.css', 'socle/hub.js', 'socle/reglages.js',

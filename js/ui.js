@@ -221,6 +221,7 @@ function vuSVG() {
         + '</svg><i class="vu-needle"></i><i class="vu-pivot"></i>';
 }
 $('vu').innerHTML = vuSVG();
+$('vu-hero').innerHTML = vuSVG();   // accueil : le même VU-mètre, aiguille qui cherche la fréquence
 
 function showResult(fresh = false) {
     const { round, lastPoints: points } = game;
