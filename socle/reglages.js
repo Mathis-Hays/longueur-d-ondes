@@ -9,7 +9,7 @@
    Ouvrir la feuille : n'importe quel <button data-reglages>. Vide, il reçoit la roue dentée.
    Écran dessiné en JavaScript : REGLAGES.gear donne le dessin de la roue.
 
-   REGLAGES.theme      'auto' | 'day' | 'night'   (Auto par défaut)
+   REGLAGES.theme      'auto' | 'day' | 'night'   (Jour par défaut)
    REGLAGES.night      true s'il faut afficher la nuit
    REGLAGES.sound      true si les sons sont actifs
    REGLAGES.vibrate    true si les vibrations sont actives
@@ -26,7 +26,7 @@
   function load() {
     var read = function (k) { try { return localStorage.getItem(KEYS[k]); } catch (e) { return state[k] === undefined ? null : raw(k); } };
     var theme = read('theme');
-    state = { theme: theme === 'day' || theme === 'night' ? theme : 'auto', sound: read('sound') !== 'off', vibrate: read('vibrate') !== 'off' };
+    state = { theme: theme === 'auto' || theme === 'night' ? theme : 'day', sound: read('sound') !== 'off', vibrate: read('vibrate') !== 'off' };
   }
   function raw(k) { return k === 'theme' ? state.theme : state[k] ? 'on' : 'off'; }
   function isNight() { return state.theme === 'night' || (state.theme === 'auto' && dark.matches); }
